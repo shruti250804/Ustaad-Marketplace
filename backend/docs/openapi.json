@@ -1,0 +1,3283 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Ustaad Marketplace API",
+    "version": "1.3.0",
+    "description": "Marketplace checkout, payment records, saved providers, appointment changes, registration OTP and customer identity review. See MARKETPLACE_V3_GUIDE.md."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000/api/v1"
+    }
+  ],
+  "paths": {
+    "/auth/register/customer": {
+      "post": {
+        "summary": "Register customer using a valid single-use registration code",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          },
+          "201": {
+            "description": "Account created and phone verified"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "New Customer",
+                "email": "new@example.test",
+                "phone": "+919876543210",
+                "password": "ChangeThis123!",
+                "challengeId": "00000000-0000-4000-8000-000000000000",
+                "otp": "123456"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/register/provider": {
+      "post": {
+        "summary": "Register provider using a valid single-use registration code",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          },
+          "201": {
+            "description": "Account created and phone verified"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "New Provider",
+                "email": "provider@example.test",
+                "phone": "+919876543211",
+                "password": "ChangeThis123!",
+                "challengeId": "00000000-0000-4000-8000-000000000000",
+                "otp": "123456"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Sign in",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "email": "customer1@ustaad.local",
+                "password": "UstaadDev123!"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Rotate refresh token",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "refreshToken": "{{refreshToken}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revoke refresh token",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "refreshToken": "{{refreshToken}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Token identity",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/auth/send-phone-otp": {
+      "post": {
+        "summary": "Authenticated account phone verification (legacy accounts)",
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "phone": "+919876543210"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify-phone-otp": {
+      "post": {
+        "summary": "Verify the authenticated account phone challenge",
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "phone": "+919876543210",
+                "otp": "{{phoneOtp}}",
+                "challengeId": "00000000-0000-4000-8000-000000000000"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/forgot-password": {
+      "post": {
+        "summary": "Request password recovery",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "email": "new@example.test"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/reset-password": {
+      "post": {
+        "summary": "Consume recovery token",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "token": "{{recoveryToken}}",
+                "password": "ChangedPassword123!"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "summary": "List active categories and services",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/search/providers": {
+      "get": {
+        "summary": "Rank approved nearby providers",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "distanceKm",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "serviceId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "preferredAt",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/search/providers/{id}": {
+      "get": {
+        "summary": "Public provider details",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/providers/me": {
+      "get": {
+        "summary": "Own professional profile",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update professional profile",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Electrician",
+                "description": "Experienced independent electrical repair professional.",
+                "experienceYears": 5,
+                "languages": [
+                  "English",
+                  "Hindi"
+                ],
+                "city": "Ludhiana",
+                "latitude": 30.9,
+                "longitude": 75.85,
+                "serviceRadiusKm": 15
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/profile": {
+      "get": {
+        "summary": "Own account/profile/addresses",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update account name",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "Updated Customer"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/addresses": {
+      "post": {
+        "summary": "Save a customer address",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "label": "Home",
+                "line1": "1 Demo Street",
+                "city": "Ludhiana",
+                "state": "Punjab",
+                "postalCode": "141001",
+                "latitude": 30.9,
+                "longitude": 75.85
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/addresses/{id}": {
+      "delete": {
+        "summary": "Delete own address",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/account/services/{serviceId}": {
+      "put": {
+        "summary": "Set provider service and pricing",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "startingPrice": 499,
+                "description": "Electrical repair",
+                "active": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/availability": {
+      "put": {
+        "summary": "Replace provider weekly availability",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": [
+                {
+                  "weekday": 0,
+                  "startTime": "09:00",
+                  "endTime": "18:00",
+                  "enabled": true
+                },
+                {
+                  "weekday": 1,
+                  "startTime": "09:00",
+                  "endTime": "18:00",
+                  "enabled": true
+                },
+                {
+                  "weekday": 2,
+                  "startTime": "09:00",
+                  "endTime": "18:00",
+                  "enabled": true
+                },
+                {
+                  "weekday": 3,
+                  "startTime": "09:00",
+                  "endTime": "18:00",
+                  "enabled": true
+                },
+                {
+                  "weekday": 4,
+                  "startTime": "09:00",
+                  "endTime": "18:00",
+                  "enabled": true
+                },
+                {
+                  "weekday": 5,
+                  "startTime": "09:00",
+                  "endTime": "18:00",
+                  "enabled": true
+                },
+                {
+                  "weekday": 6,
+                  "startTime": "09:00",
+                  "endTime": "18:00",
+                  "enabled": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "/account/listing": {
+      "put": {
+        "summary": "Pause or resume listing",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "listingPaused": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/reviews": {
+      "get": {
+        "summary": "Own provider reviews",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/account/trust-history": {
+      "get": {
+        "summary": "Own trust history",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/account/notifications": {
+      "get": {
+        "summary": "Own notifications",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/account/notifications/{id}/read": {
+      "post": {
+        "summary": "Mark own notification read",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/account/complaints": {
+      "get": {
+        "summary": "Own complaints",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      },
+      "post": {
+        "summary": "Submit a booking complaint",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "bookingId": "{{bookingId}}",
+                "reason": "Please investigate the service issue."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings": {
+      "post": {
+        "summary": "Create customer booking",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "providerId": "{{providerId}}",
+                "serviceId": "{{serviceId}}",
+                "problemDescription": "Repair a faulty electrical switch",
+                "addressText": "1 Demo Street, Ludhiana",
+                "latitude": 30.9,
+                "longitude": 75.85,
+                "preferredAt": "{{preferredAt}}"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List own bookings",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/bookings/{id}": {
+      "get": {
+        "summary": "Own booking details and history",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/bookings/{id}/transition": {
+      "post": {
+        "summary": "Apply role-aware booking transition",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "ACCEPTED"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{id}/start-otp": {
+      "post": {
+        "summary": "Customer generates start OTP",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/bookings/{id}/photos": {
+      "get": {
+        "summary": "List private problem photos",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Customer uploads problem photo",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "mimeType": "image/png",
+                "contentBase64": "{{fileBase64}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/{id}/photos/{photoId}": {
+      "get": {
+        "summary": "Read private problem photo",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "photoId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/chat/{bookingId}/messages": {
+      "get": {
+        "summary": "Read authorized booking chat",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bookingId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Send authorized booking message",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bookingId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "body": "Please ring the bell on arrival."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reviews": {
+      "post": {
+        "summary": "Review completed booking once",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "bookingId": "{{bookingId}}",
+                "rating": 5,
+                "text": "Professional and helpful service."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/verification/digilocker/start": {
+      "post": {
+        "summary": "Start development identity consent",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "documentType": "AADHAAR",
+                "consent": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/verification/digilocker/callback": {
+      "post": {
+        "summary": "Complete own development consent challenge",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "requestId": "{{requestId}}",
+                "state": "{{identityState}}",
+                "code": "development-consent"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/verification/skill": {
+      "post": {
+        "summary": "Upload private certificate evidence",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "documentType": "OTHER",
+                "mimeType": "application/pdf",
+                "contentBase64": "{{fileBase64}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/verifications": {
+      "get": {
+        "summary": "List pending verification requests",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/admin/verifications/{id}/evidence": {
+      "get": {
+        "summary": "Read unexpired private evidence",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/verifications/{id}/decision": {
+      "post": {
+        "summary": "Approve/reject/request verification resubmission",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "APPROVED",
+                "reason": "Evidence reviewed"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/providers/{id}/suspend": {
+      "post": {
+        "summary": "Suspend provider and revoke sessions",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/complaints": {
+      "get": {
+        "summary": "List complaints",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/admin/complaints/{id}/resolve": {
+      "post": {
+        "summary": "Record complaint resolution",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "RESOLVED",
+                "resolution": "Both participants contacted and resolution recorded."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/evidence/cleanup": {
+      "post": {
+        "summary": "Remove expired certificate evidence",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/admin/audit-logs": {
+      "get": {
+        "summary": "List administrative audit records",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success (some creation operations return 201; deletion returns 204)"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Missing/invalid session"
+          },
+          "403": {
+            "description": "Role or ownership restriction"
+          },
+          "409": {
+            "description": "Workflow or availability conflict"
+          }
+        }
+      }
+    },
+    "/auth/registration-otp": {
+      "post": {
+        "summary": "Send registration OTP to phone (role-bound)",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "phone": "+919876543210",
+                "role": "CUSTOMER"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/account/dashboard": {
+      "get": {
+        "summary": "Role-scoped dashboard statistics and upcoming bookings",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/account/identity": {
+      "get": {
+        "summary": "Get customer identity review status",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      },
+      "post": {
+        "summary": "Submit private consented identity images for review",
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "documentType": "MASKED_AADHAAR",
+                "document": {
+                  "mime": "image/png",
+                  "base64": "<image bytes>"
+                },
+                "selfie": {
+                  "mime": "image/jpeg",
+                  "base64": "<image bytes>"
+                },
+                "masked": true,
+                "consent": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/customer-identity": {
+      "get": {
+        "summary": "List pending customer identity reviews (admin)",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/admin/customer-identity/{id}/{kind}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "kind",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "document",
+              "selfie"
+            ]
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read private identity evidence (admin)",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/admin/customer-identity/{id}/decision": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Review decision (admin; both checks required for approval)",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Not permitted"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "APPROVED",
+                "photoMatch": true,
+                "documentChecked": true,
+                "reason": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payments": {
+      "get": {
+        "summary": "List own booking payment records (admin: all recent records)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        }
+      }
+    },
+    "/payments/{id}": {
+      "get": {
+        "summary": "Read payment status for owned booking",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/payments/{id}/order": {
+      "post": {
+        "summary": "Customer: create or reuse a server-priced payment order",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/payments/{id}/demo-complete": {
+      "post": {
+        "summary": "Local development only: simulate successful payment",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/payments/{id}/verify": {
+      "post": {
+        "summary": "Customer: verify checkout signature and captured payment",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "razorpay_payment_id",
+                  "razorpay_order_id",
+                  "razorpay_signature"
+                ],
+                "properties": {
+                  "razorpay_payment_id": {
+                    "type": "string"
+                  },
+                  "razorpay_order_id": {
+                    "type": "string"
+                  },
+                  "razorpay_signature": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/payments/{id}/reconcile": {
+      "post": {
+        "summary": "Refresh authorized booking payment from gateway",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/payments/webhook": {
+      "post": {
+        "summary": "Signed Razorpay raw-body payment/refund events",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        }
+      }
+    },
+    "/marketplace/saved": {
+      "get": {
+        "summary": "Customer: list saved professionals",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        }
+      }
+    },
+    "/marketplace/saved/{id}": {
+      "put": {
+        "summary": "Customer: save a listed professional",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Customer: remove a saved professional",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/marketplace/bookings/{id}/reschedule": {
+      "post": {
+        "summary": "Customer: change pending appointment to available future slot",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role"
+          },
+          "409": {
+            "description": "Workflow conflict"
+          },
+          "503": {
+            "description": "Gateway unavailable or disabled"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "preferredAt"
+                ],
+                "properties": {
+                  "preferredAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/launch/safety": {
+      "get": {
+        "summary": "GET /launch/safety",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/launch/contacts": {
+      "post": {
+        "summary": "POST /launch/contacts",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/launch/contacts/{id}": {
+      "delete": {
+        "summary": "DELETE /launch/contacts/{id}",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/launch/share": {
+      "post": {
+        "summary": "POST /launch/share",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/launch/reports": {
+      "post": {
+        "summary": "POST /launch/reports",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/launch/privacy": {
+      "get": {
+        "summary": "GET /launch/privacy",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /launch/privacy",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/launch/privacy/export": {
+      "get": {
+        "summary": "GET /launch/privacy/export",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/launch/background": {
+      "get": {
+        "summary": "GET /launch/background",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /launch/background",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/launch/external-identity": {
+      "get": {
+        "summary": "GET /launch/external-identity",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /launch/external-identity",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/launch/settlements": {
+      "get": {
+        "summary": "GET /launch/settlements",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/admin/launch/reports": {
+      "get": {
+        "summary": "GET /admin/launch/reports",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/admin/launch/reports/{id}": {
+      "post": {
+        "summary": "POST /admin/launch/reports/{id}",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/launch/privacy": {
+      "get": {
+        "summary": "GET /admin/launch/privacy",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/admin/launch/privacy/{id}": {
+      "post": {
+        "summary": "POST /admin/launch/privacy/{id}",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/launch/background": {
+      "get": {
+        "summary": "GET /admin/launch/background",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/admin/launch/background/{id}": {
+      "post": {
+        "summary": "POST /admin/launch/background/{id}",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/launch/external-identity": {
+      "get": {
+        "summary": "GET /admin/launch/external-identity",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/admin/launch/external-identity/{id}": {
+      "post": {
+        "summary": "POST /admin/launch/external-identity/{id}",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/admin/launch/settlements": {
+      "get": {
+        "summary": "GET /admin/launch/settlements",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/admin/launch/settlements/{id}": {
+      "post": {
+        "summary": "POST /admin/launch/settlements/{id}",
+        "description": "See MARKETPLACE_V5_GUIDE.md for roles, operational limitations and request fields in backend/src/modules/launch.routes.ts.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "204": {
+            "description": "No content"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

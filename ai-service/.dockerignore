@@ -1,0 +1,14 @@
+.env
+.env.*
+.git
+__pycache__
+**/__pycache__
+.pytest_cache
+.venv
+venv
+*.log
+*.pem
+*.key
+uploads
+private-uploads
+secrets

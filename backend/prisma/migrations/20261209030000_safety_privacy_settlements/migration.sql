@@ -1,0 +1,14 @@
+ALTER TABLE "ProviderProfile" ADD COLUMN "backgroundStatus" TEXT NOT NULL DEFAULT 'NOT_SUBMITTED';
+CREATE TABLE "SafetyContact" ("id" TEXT PRIMARY KEY, "userId" TEXT NOT NULL, "name" TEXT NOT NULL, "phone" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX "SafetyContact_userId_idx" ON "SafetyContact"("userId");
+CREATE TABLE "SafetyReport" ("id" TEXT PRIMARY KEY, "userId" TEXT NOT NULL, "bookingId" TEXT NOT NULL, "category" TEXT NOT NULL, "details" TEXT NOT NULL, "status" TEXT NOT NULL DEFAULT 'OPEN', "resolution" TEXT, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL);
+CREATE INDEX "SafetyReport_userId_createdAt_idx" ON "SafetyReport"("userId", "createdAt");
+CREATE INDEX "SafetyReport_status_idx" ON "SafetyReport"("status");
+CREATE TABLE "PrivacyRequest" ("id" TEXT PRIMARY KEY, "userId" TEXT NOT NULL, "kind" TEXT NOT NULL, "details" TEXT NOT NULL, "status" TEXT NOT NULL DEFAULT 'PENDING', "resolution" TEXT, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updatedAt" TIMESTAMP(3) NOT NULL);
+CREATE INDEX "PrivacyRequest_userId_createdAt_idx" ON "PrivacyRequest"("userId", "createdAt");
+CREATE TABLE "BackgroundReview" ("id" TEXT PRIMARY KEY, "providerId" TEXT NOT NULL UNIQUE, "status" TEXT NOT NULL DEFAULT 'PENDING', "consentAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "source" TEXT, "reference" TEXT, "reviewedBy" TEXT, "reviewedAt" TIMESTAMP(3), "reason" TEXT, "updatedAt" TIMESTAMP(3) NOT NULL);
+CREATE TABLE "SettlementRecord" ("id" TEXT PRIMARY KEY, "paymentId" TEXT NOT NULL UNIQUE, "providerId" TEXT NOT NULL, "amountPaise" INTEGER NOT NULL, "reference" TEXT NOT NULL UNIQUE, "recordedBy" TEXT NOT NULL, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX "SettlementRecord_providerId_idx" ON "SettlementRecord"("providerId");
+CREATE TABLE "ExternalIdentityCheck" ("id" TEXT PRIMARY KEY, "userId" TEXT NOT NULL UNIQUE, "status" TEXT NOT NULL DEFAULT 'PENDING', "consentAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "source" TEXT, "reference" TEXT, "reviewedBy" TEXT, "reviewedAt" TIMESTAMP(3), "reason" TEXT, "updatedAt" TIMESTAMP(3) NOT NULL);
+UPDATE "ProviderProfile" SET "approvedAt" = NULL;
+DELETE FROM "ProviderBadge" WHERE "type" = 'BACKGROUND_VERIFIED';

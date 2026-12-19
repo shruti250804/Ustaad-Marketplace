@@ -1,0 +1,12 @@
+
+.camera-panel,.ai-review{margin:16px 0;padding:18px;border:1px solid #dce4ee;border-radius:16px;background:#f7f9fc}
+.camera-panel h3{margin:0 0 6px}.camera-panel p{margin:6px 0 12px}
+#id-camera-video{display:block;max-width:100%;max-height:300px;margin:14px auto;border-radius:14px;background:#14223b}
+#id-camera-video[hidden]{display:none}.ai-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.ai-checks>div{background:#fff;border-radius:10px;border:1px solid #e1e7ef;padding:10px;overflow-wrap:anywhere}
+.ai-checks strong,.ai-checks small{display:block}.ai-checks small{color:#52627b;margin:3px 0}.ai-checks strong{font-size:.9rem}
+.review-queue-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.admin-login{max-width:460px!important;margin:60px auto!important;padding:32px!important}
+.admin-login-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#e3eafc;color:#284eae;margin-bottom:18px}
+.admin-login-icon svg{width:30px;height:30px}.admin-login h1{margin:0 0 10px}.admin-login form{margin:24px 0 12px}
+@media(max-width:650px){.ai-checks{grid-template-columns:1fr}.admin-login{margin:24px auto!important;padding:20px!important}}

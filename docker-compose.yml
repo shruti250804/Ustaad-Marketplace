@@ -1,0 +1,128 @@
+# Local demonstration only. Do not expose this seeded stack to the public internet.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ustaad}
+      POSTGRES_USER: ${POSTGRES_USER:-ustaad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ustaad_dev_password}
+    ports:
+    - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U ${POSTGRES_USER:-ustaad} -d ${POSTGRES_DB:-ustaad}
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    ports:
+    - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+    - redis_data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  ai:
+    build: ./ai-service
+    ports:
+    - 127.0.0.1:8000:8000
+    environment:
+      IDENTITY_AI_TOKEN: ${IDENTITY_AI_TOKEN:-local-demo-identity-ai-token-change-me}
+    restart: unless-stopped
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+  backend:
+    build: ./backend
+    ports:
+    - 127.0.0.1:4000:4000
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PAYMENT_MODE: demo
+      SMS_MODE: demo
+      IDENTITY_AI_TOKEN: ${IDENTITY_AI_TOKEN:-local-demo-identity-ai-token-change-me}
+      IDENTITY_ENCRYPTION_KEY: ${IDENTITY_ENCRYPTION_KEY:-}
+      PORT: '4000'
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ustaad}:${POSTGRES_PASSWORD:-ustaad_dev_password}@postgres:5432/${POSTGRES_DB:-ustaad}?schema=public
+      REDIS_URL: redis://redis:6379
+      AI_SERVICE_URL: http://ai:8000
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-development-access-change-before-deploy}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-local-development-refresh-change-before-deploy}
+      CORS_ORIGINS: http://localhost:8080,http://localhost:8081,http://127.0.0.1:8080,http://127.0.0.1:8081,http://localhost:8082,http://127.0.0.1:8082
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai:
+        condition: service_healthy
+    volumes:
+    - private_uploads:/app/private-uploads
+    command:
+    - sh
+    - -c
+    - npx prisma migrate deploy && (if [ "$$NODE_ENV" != "production" ]; then npm run prisma:seed || echo "Seed skipped (already seeded or failed)"; fi) && npm start
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - node -e "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+  customer-web:
+    build:
+      context: .
+      dockerfile: web.Dockerfile
+      args:
+        WEB_BUILD: web_builds/customer
+    ports:
+    - 127.0.0.1:8080:80
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+  provider-web:
+    build:
+      context: .
+      dockerfile: web.Dockerfile
+      args:
+        WEB_BUILD: web_builds/provider
+    ports:
+    - 127.0.0.1:8081:80
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+  admin-web:
+    build:
+      context: .
+      dockerfile: admin.Dockerfile
+    ports:
+    - 127.0.0.1:8082:80
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data: null
+  redis_data: null
+  private_uploads: null

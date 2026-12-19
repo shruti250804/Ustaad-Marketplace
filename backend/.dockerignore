@@ -1,0 +1,15 @@
+node_modules
+.env
+.env.*
+dist
+private-uploads
+uploads
+identity-uploads
+secrets
+*.pem
+*.key
+*.db
+*.sqlite*
+*.log
+tests
+.git

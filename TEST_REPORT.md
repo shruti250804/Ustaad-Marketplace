@@ -1,0 +1,7 @@
+# V5 test report
+
+Executed in this environment: mocked Chromium browser tests for both portals' OTP registration, dashboard, booking filters, mobile layout; billing/history/receipts, demo exclusion, saved professionals and rescheduling; previous identity upload, rejection/resubmission, English/Hindi/Punjabi switching, admin evidence/approval interface. The V5 browser smoke test covers customer/provider trusted contact, opt-in sharing, 112 link, reports, privacy request, external identity request, provider background review and settlement empty state, Tamil switching, mobile width, and admin report resolution, background decision and external settlement form payload. Tests use synthetic data and mock APIs. The prior Back button test selector was tightened to avoid matching the new Background verification nav label. The account summary download endpoint was added after that smoke test; it is syntax checked, not end-to-end tested.
+
+JavaScript parsing and TypeScript transpile syntax diagnostics were run. No full type checking, Prisma generation/validation or migrations applied, no live PostgreSQL/Redis/Docker server tests. No actual external identity, background, emergency dispatch, payout, SMS or payment calls; no Flutter rebuild. No production certification. Test results do not establish server-side behavior against a live database.
+
+From root run `python browser-tests/launch_smoke.py` and existing browser test files; requires Playwright and Chromium (`/usr/bin/chromium` in this environment). See V4_TEST_REPORT.md for previous results.
